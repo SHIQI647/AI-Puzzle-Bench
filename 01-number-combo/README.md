@@ -69,9 +69,7 @@ Web 控制台侧边栏「规则与提示词」可以直接查看规则、例题�
 ├── data/                 # 运行时题库 + 本地模型接入配置
 ├── outputs/              # 所有运行产物（报告 / 日志 / 探测结果）
 ├── web/                  # Web UI 静态文件
-├── docs/                 # 方案与说明文档
 ├── assets/               # 图片素材
-├── archive/              # 历史题库变体与解法 / 无解组合记录
 ├── README.md
 ├── .env / .env.example
 ├── pyproject.toml / uv.lock
@@ -126,9 +124,7 @@ Web 控制台侧边栏「规则与提示词」可以直接查看规则、例题�
 | 目录 | 说明 |
 |---|---|
 | `web/` | Web UI 静态文件（24 点：`index.html` / `style.css` / `app.js`） |
-| `docs/` | 方案与说明文档 |
 | `assets/` | 图片素材（图标） |
-| `archive/` | 历史题库变体（`question_banks/`）与解法、无解组合记录（`solutions/`） |
 
 ## 安装与运行
 
