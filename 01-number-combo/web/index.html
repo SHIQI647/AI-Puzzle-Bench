@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token 预算快测｜模型测量台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <div class="stamp" aria-hidden="true">24</div>
+      <div class="titles">
+        <h1>Token 预算快测</h1>
+        <p class="subtitle">24 点，多模型能力对比</p>
+      </div>
+      <div class="mast-right">
+        <span class="env-info" id="envInfo"></span>
+        <button type="button" class="link" id="configBtn">接入设置</button>
+        <span class="status-pill idle" id="statusPill"><i class="lamp"></i>未运行</span>
+      </div>
+    </div>
+    <div class="masthead-sub">
+      <p class="hero-line">在固定的 token 里，看谁真的会算。</p>
+      <p class="spec">每个数字各用一次；只许 + − × ÷ 和括号；允许中间分数；结果用 Fraction 精确校验。</p>
+    </div>
+  </header>
+
+  <section class="console" aria-labelledby="consoleTitle">
+    <div class="console-head">
+      <h2 id="consoleTitle">测试参数</h2>
+      <p>这三个参数决定模型这一次怎么想。运行中可以查看，但不能改动。</p>
+    </div>
+
+    <div class="controls">
+
+      <div class="control">
+        <div class="ctl-head">
+          <label>深度思考</label>
+          <span class="ctl-value" id="thinkingNote">跟随模型默认</span>
+        </div>
+        <div class="seg" id="thinkingSeg" role="group" aria-label="深度思考">
+          <button type="button" data-value="default" class="active" aria-pressed="true">默认</button>
+          <button type="button" data-value="disabled" aria-pressed="false">关</button>
+          <button type="button" data-value="enabled" aria-pressed="false">开</button>
+        </div>
+        <select id="thinking" class="sr-only" tabindex="-1" aria-hidden="true">
+          <option value="default">跟随模型默认</option>
+          <option value="enabled">强制开启</option>
+          <option value="disabled">强制关闭</option>
+        </select>
+        <p class="ctl-hint">关：统一发 <code>reasoning_effort=none</code>，开跑前预检；关不掉的模型直接剔除，不参与对比。开：允许先想后答。</p>
+      </div>
+
+      <div class="control">
+        <div class="ctl-head">
+          <label>思考强度</label>
+          <span class="ctl-value" id="effortNote">不指定</span>
+        </div>
+        <div class="seg effort" id="effortSeg" role="group" aria-label="思考强度">
+          <button type="button" data-value="default" class="active" aria-pressed="true">
+            <i class="meter m1"></i><span>默认</span>
+          </button>
+          <button type="button" data-value="low" aria-pressed="false">
+            <i class="meter m2"></i><span>低</span>
+          </button>
+          <button type="button" data-value="medium" aria-pressed="false">
+            <i class="meter m3"></i><span>中</span>
+          </button>
+          <button type="button" data-value="high" aria-pressed="false">
+            <i class="meter m4"></i><span>高</span>
+          </button>
+        </div>
+        <select id="effort" class="sr-only" tabindex="-1" aria-hidden="true">
+          <option value="default">不指定</option>
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+        </select>
+        <p class="ctl-hint">给思考划预算。关闭深度思考时该项由 reasoning_effort=none 接管；其它档位下不认参数的模型会被剔除，不做静默降级。</p>
+      </div>
+
+      <div class="control temp">
+        <div class="ctl-head">
+          <label for="temperatureRange">温度</label>
+          <span class="ctl-value">采样噪声</span>
+        </div>
+        <div class="temp-grid">
+          <div class="temp-track">
+            <input type="range" id="temperatureRange" min="0" max="2" step="0.1" value="0.2"
+                   aria-label="温度">
+            <div class="temp-ticks"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span></div>
+          </div>
+          <div class="temp-readout">
+            <input type="number" id="temperature" min="0" max="2" step="0.1" value="0.2"
+                   aria-label="温度数值">
+            <span>/ 2.0</span>
+          </div>
+        </div>
+        <p class="ctl-hint">正式对比固定 0.2；稳定性实验再拉高。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="action-strip">
+    <div class="estimate" id="estimate">选择模型后开始。</div>
+    <div class="budget-inline">
+      <label for="budgets">max_tokens</label>
+      <input id="budgets" value="1024" inputmode="numeric"
+             placeholder="1024 或 512,1024,2048；0=不限"
+             title="填 0 或「不限」表示不传 max_tokens，由接口默认上限决定">
+      <div class="quick-budgets">
+        <button type="button" data-budget="512">512</button>
+        <button type="button" data-budget="1024">1024</button>
+        <button type="button" data-budget="2048">2048</button>
+        <button type="button" data-budget="0" title="不传 max_tokens，由接口默认上限决定">不限</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="startBtn">开始测试</button>
+      <button type="button" class="danger" id="stopBtn" disabled
+              title="立即断开所有进行中的流式请求，未完成的组合记为「中断」">强制中断</button>
+    </div>
+  </div>
+  <p class="error-text" id="startError"></p>
+
+  <div class="workbench">
+
+    <aside class="setup" id="setupArea">
+
+      <section class="setup-section">
+        <div class="section-head">
+          <h2>模型</h2>
+          <span class="muted" id="modelCount">0 / 0</span>
+        </div>
+        <div class="chips" id="modelChips"></div>
+        <p class="hint">深度思考=关 时，开跑前会逐个预检 <code>reasoning_effort=none</code>；接口不支持或仍在输出思考的模型自动剔除，不进入排名。</p>
+        <div class="inline-actions">
+          <button type="button" class="link" id="selectAll">全选</button>
+          <button type="button" class="link" id="selectNone">清空</button>
+        </div>
+      </section>
+
+      <section class="setup-section">
+        <div class="section-head"><h2>题目</h2></div>
+        <select id="preset"></select>
+        <p class="hint" id="presetHint"></p>
+        <textarea id="custom" rows="5" spellcheck="false"
+          placeholder="每行一道，例如：&#10;13 1 1 16 2 -> 24&#10;3 8 8 3 -> 24"
+          hidden></textarea>
+      </section>
+
+      <section class="setup-section">
+        <div class="section-head"><h2>规则与提示词</h2></div>
+        <p class="hint" id="rulesSummary"></p>
+        <details class="prompt-box">
+          <summary>查看规则与例题</summary>
+          <div class="example-list" id="exampleList"></div>
+          <div class="example-errors" id="errorExamples"></div>
+        </details>
+        <details class="prompt-box">
+          <summary>查看系统提示词</summary>
+          <pre id="systemPrompt"></pre>
+        </details>
+        <p class="hint">所有模型使用同一段 system prompt；用户消息包含本题数字、目标，以及本次输出 token 上限（含思考过程，超出判超预算）。例题不使用当前题库中的题目，避免泄题。</p>
+      </section>
+
+      <section class="setup-section">
+        <div class="section-head"><h2>执行</h2></div>
+
+        <p class="hint" style="margin:0 0 12px">
+          max_tokens 在页面上方的操作条里；多个档位用逗号分隔，每个档位单独排名，预算含思考 token。
+        </p>
+
+        <div class="two-col">
+          <div>
+            <label for="attempts">每题尝试次数</label>
+            <input id="attempts" type="number" min="1" max="5" step="1" value="1">
+          </div>
+          <div>
+            <label for="workers">并发线程</label>
+            <input id="workers" type="number" min="1" max="20" step="1" value="4">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="timeout">超时（秒）</label>
+            <input id="timeout" type="number" min="10" max="1800" step="10" value="600">
+          </div>
+          <div>
+            <label for="thinkingBudget">思考预算（可选）</label>
+            <input id="thinkingBudget" inputmode="numeric" placeholder="如 512">
+          </div>
+        </div>
+        <p class="hint">思考预算给思考通道单独加 token 上限；留空则不指定。</p>
+      </section>
+
+    </aside>
+
+    <main class="main">
+
+      <div class="readout">
+        <div class="readout-left">
+          <b id="progressText">等待开始</b>
+          <span id="progressSub"></span>
+        </div>
+        <div class="readout-right" id="tokenText">0 token</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stat-chips" id="statChips"></div>
+      <div class="round-banner" id="roundBanner" hidden>
+        <span class="round-badge" id="roundBadge"></span>
+        <span class="round-question" id="roundQuestion"></span>
+        <span class="round-state" id="roundState"></span>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="summary">汇总</button>
+        <button type="button" class="tab" data-tab="live">实时<span class="tab-count" id="liveTabCount"></span></button>
+        <button type="button" class="tab" data-tab="detail">逐题</button>
+        <button type="button" class="tab" data-tab="events">事件</button>
+        <button type="button" class="tab" data-tab="history">历史分析</button>
+        <span class="spacer"></span>
+        <button type="button" class="export-btn" id="exportBtn" disabled>导出 JSON</button>
+      </div>
+
+      <div class="pane" id="summaryPane">
+        <div class="live-board" id="liveBoard" hidden></div>
+        <div class="empty" id="summaryEmpty">还没有读数。选好模型，按「开始测试」。</div>
+        <div id="summaryBlocks"></div>
+      </div>
+
+      <div class="pane" id="livePane" hidden>
+        <div class="empty" id="liveEmpty">当前没有进行中的调用。开始测试后，这里会实时滚动模型思路与 token 估算。</div>
+        <div id="liveBlocks" class="live-blocks"></div>
+      </div>
+
+      <div class="pane" id="detailPane" hidden>
+        <div class="empty" id="detailEmpty">还没有读数。</div>
+        <div id="detailBlocks"></div>
+      </div>
+
+      <div class="pane" id="historyPane" hidden>
+        <div class="hist-filters">
+          <label>历史批次<select id="historyRun"></select></label>
+          <label>预算档<select id="historyBudget"></select></label>
+          <button type="button" id="historyRefresh">刷新</button>
+        </div>
+        <p id="historyNote" class="hint-line" role="status"></p>
+        <div id="historyCharts"></div>
+      </div>
+
+      <div class="pane" id="eventsPane" hidden>
+        <div class="events" id="eventLog"></div>
+      </div>
+
+    </main>
+  </div>
+
+</div>
+
+<div class="modal-mask" id="configModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="configTitle">
+    <div class="modal-head">
+      <h2 id="configTitle">模型接入设置</h2>
+      <button type="button" class="modal-close" id="configClose" aria-label="关闭">×</button>
+    </div>
+    <p class="hint">
+      每个模型可以单独设置 Base URL 和 API Key；留空则沿用 <code>.env</code> 的全局配置。
+      保存后从下一次模型请求起生效（运行中的测试也会使用新配置）。
+      Key 只保存在本机 <code>data/model_endpoints.local.json</code>，不会回传到浏览器。
+    </p>
+    <div class="cfg-default" id="configDefault"></div>
+    <div class="cfg-list" id="configList"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+<script src="/static/history.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扫雷推理 · 模型评测</title>
+<link rel="stylesheet" href="/static/minesweeper.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">M</div>
+    <div>
+      <h1>扫雷推理 · 模型评测</h1>
+      <p>只看可见数字，判断每个问号格是 S / M / ?</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <a href="http://127.0.0.1:8766" target="_blank" rel="noopener">24 点控制台</a>
+    <span class="pill idle" id="statusPill">未运行</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <aside class="setup">
+    <section>
+      <div class="section-head">
+        <h2>模型</h2>
+        <span class="muted" id="modelCount">0 / 0</span>
+      </div>
+      <div class="chips" id="modelChips"></div>
+      <div class="inline">
+        <button type="button" class="link-btn" id="selectAll">全选</button>
+        <button type="button" class="link-btn" id="selectNone">清空</button>
+      </div>
+      <p class="hint">默认读取 <code>.env</code> 的 <code>LLM_MODELS</code>。
+        深度思考=关 时开跑前预检 <code>reasoning_effort=none</code>。</p>
+    </section>
+
+    <section>
+      <h2>题集</h2>
+      <select id="preset" aria-label="题集"></select>
+      <p class="hint" id="presetNote"></p>
+      <label class="field">题目数量（留空=全部）
+        <input id="limit" inputmode="numeric" placeholder="如 5">
+      </label>
+    </section>
+
+    <section>
+      <h2>参数</h2>
+      <label class="field">max_tokens
+        <input id="budgets" value="1024" inputmode="numeric"
+               placeholder="1024 或 512,1024,2048；0=不限">
+      </label>
+      <div class="quick">
+        <button type="button" data-budget="512">512</button>
+        <button type="button" data-budget="1024">1024</button>
+        <button type="button" data-budget="2048">2048</button>
+        <button type="button" data-budget="0">不限</button>
+      </div>
+      <div class="grid2">
+        <label class="field">温度
+          <input id="temperature" type="number" min="0" max="2" step="0.1" value="0.2">
+        </label>
+        <label class="field">并发线程
+          <input id="workers" type="number" min="1" max="20" step="1" value="4">
+        </label>
+      </div>
+      <div class="grid2">
+        <label class="field">深度思考
+          <select id="thinking">
+            <option value="default">跟随模型默认</option>
+            <option value="enabled">强制开启</option>
+            <option value="disabled">强制关闭</option>
+          </select>
+        </label>
+        <label class="field">思考强度
+          <select id="effort">
+            <option value="default">不指定</option>
+            <option value="low">low</option>
+            <option value="medium">medium</option>
+            <option value="high">high</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">超时（秒）
+        <input id="timeout" type="number" min="10" max="1800" step="10" value="600">
+      </label>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="primary" id="startBtn">开始测试</button>
+      <button type="button" class="danger" id="stopBtn" disabled>停止</button>
+    </div>
+    <p class="error" id="startError"></p>
+
+    <section>
+      <details>
+        <summary>查看系统提示词</summary>
+        <pre class="prompt" id="systemPrompt"></pre>
+      </details>
+      <p class="hint">每题单次请求、不给反馈；判分只看所有与可见数字相容的布雷方案，
+        不依据隐藏棋盘。猜中隐藏棋盘但逻辑上不能确定的格子必须标 ?。</p>
+    </section>
+  </aside>
+
+  <section class="workspace">
+    <div class="progress-row">
+      <div>
+        <b id="progressText">等待开始</b>
+        <span id="progressSub"></span>
+      </div>
+      <span id="tokenText">0 token</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="round-banner" id="roundBanner" hidden>
+      <span class="round-badge" id="roundBadge"></span>
+      <span id="roundQuestion"></span>
+      <span class="muted" id="roundState"></span>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="summary">汇总</button>
+      <button type="button" class="tab" data-tab="detail">逐题</button>
+      <button type="button" class="tab" data-tab="events">事件</button>
+      <button type="button" class="tab" data-tab="history">历史分析</button>
+      <button type="button" class="export-btn" id="exportBtn" disabled>导出 JSON</button>
+    </div>
+
+    <div class="pane" id="summaryPane">
+      <div class="empty" id="summaryEmpty">还没有读数。选好模型和题集，按「开始测试」。</div>
+      <div id="summaryBlocks"></div>
+    </div>
+
+    <div class="pane" id="detailPane" hidden>
+      <div class="empty" id="detailEmpty">还没有逐题结果。</div>
+      <div id="detailBlocks"></div>
+    </div>
+
+    <div class="pane" id="eventsPane" hidden>
+      <div class="events" id="eventLog"></div>
+    </div>
+
+    <div class="pane" id="historyPane" hidden>
+      <div class="history-toolbar">
+        <label>历史批次
+          <select id="historyRun"></select>
+        </label>
+        <button type="button" class="export-btn" id="historyLoad">载入</button>
+        <span class="muted small" id="historyNote"></span>
+      </div>
+      <div id="historySummary" class="history-summary"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="/static/minesweeper.js"></script>
+</body>
+</html>

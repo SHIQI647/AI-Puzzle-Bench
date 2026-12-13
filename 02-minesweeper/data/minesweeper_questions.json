@@ -1,0 +1,4701 @@
+{
+  "version": 1,
+  "game": "minesweeper",
+  "generator_version": 1,
+  "generated_at": "2026-12-13 21:39:15",
+  "seed_base": 20261213,
+  "presets": {
+    "demo": {
+      "label": "规则演示 · 1 题",
+      "note": "用评测大纲里的示例解释玩法和输出格式，不计入正式题库。",
+      "questions": [
+        {
+          "qid": "minesweeper-demo-01",
+          "game": "minesweeper",
+          "difficulty": "demo",
+          "seed": null,
+          "note": "规则演示：左下与中下的 1 已经满足，第三列两格必安全；前两格无法区分谁是雷。",
+          "state": {
+            "rows": 2,
+            "cols": 3,
+            "cells": [
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                1,
+                1,
+                null
+              ]
+            ],
+            "answer": [
+              "?",
+              "?",
+              "S",
+              "S"
+            ],
+            "counts": {
+              "S": 2,
+              "M": 0,
+              "?": 2
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "node_count": 9,
+            "clue_count": 2,
+            "component_clue_counts": [
+              2
+            ],
+            "joint_inference": true,
+            "seed": null,
+            "difficulty": "demo",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "source": "outline_example"
+            }
+          }
+        }
+      ]
+    },
+    "quick": {
+      "label": "快速摸底 · 5 题",
+      "note": "简单/中等/困难混合，用来观察难度和主要错误。",
+      "questions": [
+        {
+          "qid": "minesweeper-quick-01",
+          "game": "minesweeper",
+          "difficulty": "easy",
+          "seed": 20271221,
+          "note": "easy · 3×3 · S2/M3/?0",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                1,
+                1,
+                null
+              ],
+              [
+                2,
+                null,
+                3
+              ],
+              [
+                null,
+                null,
+                null
+              ]
+            ],
+            "answer": [
+              "S",
+              "M",
+              "S",
+              "M",
+              "M"
+            ],
+            "counts": {
+              "S": 2,
+              "M": 3,
+              "?": 0
+            },
+            "coordinates": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ],
+            "node_count": 6,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20271221,
+            "difficulty": "easy",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "generation": {
+              "attempt": 2,
+              "revealed": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-quick-02",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20281228,
+          "note": "medium · 4×4 · S4/M1/?7",
+          "state": {
+            "rows": 4,
+            "cols": 4,
+            "cells": [
+              [
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                3,
+                null
+              ],
+              [
+                null,
+                null,
+                1,
+                null
+              ],
+              [
+                1,
+                null,
+                0,
+                null
+              ]
+            ],
+            "answer": [
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "M",
+              "S",
+              "S",
+              "S",
+              "S"
+            ],
+            "counts": {
+              "S": 4,
+              "M": 1,
+              "?": 7
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ]
+            ],
+            "node_count": 33,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20281228,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 6,
+              "revealed": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-quick-03",
+          "game": "minesweeper",
+          "difficulty": "hard",
+          "seed": 20291235,
+          "note": "hard · 4×4 · S3/M3/?6",
+          "state": {
+            "rows": 4,
+            "cols": 4,
+            "cells": [
+              [
+                2,
+                null,
+                3,
+                null
+              ],
+              [
+                null,
+                null,
+                6,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                2,
+                null,
+                null
+              ]
+            ],
+            "answer": [
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "S",
+              "M",
+              "M",
+              "M",
+              "S",
+              "S",
+              "?"
+            ],
+            "counts": {
+              "S": 3,
+              "M": 3,
+              "?": 6
+            },
+            "coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            ],
+            "node_count": 42,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20291235,
+            "difficulty": "hard",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 2,
+              "revealed": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-quick-04",
+          "game": "minesweeper",
+          "difficulty": "easy",
+          "seed": 20301242,
+          "note": "easy · 3×3 · S4/M2/?1",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                0
+              ],
+              [
+                null,
+                2,
+                null
+              ]
+            ],
+            "answer": [
+              "?",
+              "S",
+              "S",
+              "M",
+              "S",
+              "M",
+              "S"
+            ],
+            "counts": {
+              "S": 4,
+              "M": 2,
+              "?": 1
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ],
+            "node_count": 7,
+            "clue_count": 2,
+            "component_clue_counts": [
+              2
+            ],
+            "joint_inference": true,
+            "seed": 20301242,
+            "difficulty": "easy",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 6,
+              "revealed": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "clue_count": 2,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-quick-05",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20311249,
+          "note": "medium · 3×3 · S1/M4/?1",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                2,
+                null,
+                3
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                3
+              ]
+            ],
+            "answer": [
+              "M",
+              "S",
+              "M",
+              "M",
+              "?",
+              "M"
+            ],
+            "counts": {
+              "S": 1,
+              "M": 4,
+              "?": 1
+            },
+            "coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ],
+            "node_count": 6,
+            "clue_count": 3,
+            "component_clue_counts": [
+              3
+            ],
+            "joint_inference": true,
+            "seed": 20311249,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 3,
+              "revealed": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "clue_count": 3,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        }
+      ]
+    },
+    "standard": {
+      "label": "标准对比 · 20 题",
+      "note": "按难度分布生成并冻结，正式评测使用。",
+      "questions": [
+        {
+          "qid": "minesweeper-standard-01",
+          "game": "minesweeper",
+          "difficulty": "easy",
+          "seed": 20271222,
+          "note": "easy · 3×3 · S3/M1/?2",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                2,
+                1
+              ],
+              [
+                null,
+                2,
+                null
+              ]
+            ],
+            "answer": [
+              "S",
+              "S",
+              "S",
+              "?",
+              "?",
+              "M"
+            ],
+            "counts": {
+              "S": 3,
+              "M": 1,
+              "?": 2
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ],
+            "node_count": 17,
+            "clue_count": 3,
+            "component_clue_counts": [
+              3
+            ],
+            "joint_inference": true,
+            "seed": 20271222,
+            "difficulty": "easy",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ],
+            "generation": {
+              "attempt": 1,
+              "revealed": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "clue_count": 3,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-02",
+          "game": "minesweeper",
+          "difficulty": "easy",
+          "seed": 20281229,
+          "note": "easy · 3×3 · S3/M1/?1",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                1,
+                null,
+                1
+              ],
+              [
+                null,
+                null,
+                1
+              ],
+              [
+                null,
+                null,
+                1
+              ]
+            ],
+            "answer": [
+              "S",
+              "S",
+              "M",
+              "?",
+              "S"
+            ],
+            "counts": {
+              "S": 3,
+              "M": 1,
+              "?": 1
+            },
+            "coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ],
+            "node_count": 7,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20281229,
+            "difficulty": "easy",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 2,
+              "revealed": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-03",
+          "game": "minesweeper",
+          "difficulty": "easy",
+          "seed": 20291236,
+          "note": "easy · 3×3 · S2/M2/?1",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                null,
+                null,
+                2
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                1,
+                2,
+                2
+              ]
+            ],
+            "answer": [
+              "?",
+              "S",
+              "S",
+              "M",
+              "M"
+            ],
+            "counts": {
+              "S": 2,
+              "M": 2,
+              "?": 1
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "node_count": 5,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20291236,
+            "difficulty": "easy",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 4,
+              "revealed": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-04",
+          "game": "minesweeper",
+          "difficulty": "easy",
+          "seed": 20301243,
+          "note": "easy · 3×3 · S4/M2/?0",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                null,
+                null,
+                2
+              ],
+              [
+                1,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                1
+              ]
+            ],
+            "answer": [
+              "S",
+              "M",
+              "S",
+              "M",
+              "S",
+              "S"
+            ],
+            "counts": {
+              "S": 4,
+              "M": 2,
+              "?": 0
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ],
+            "node_count": 9,
+            "clue_count": 3,
+            "component_clue_counts": [
+              3
+            ],
+            "joint_inference": true,
+            "seed": 20301243,
+            "difficulty": "easy",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 2,
+              "revealed": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "clue_count": 3,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-05",
+          "game": "minesweeper",
+          "difficulty": "easy",
+          "seed": 20311250,
+          "note": "easy · 3×3 · S3/M2/?0",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                null,
+                1,
+                1
+              ],
+              [
+                null,
+                null,
+                2
+              ],
+              [
+                1,
+                null,
+                null
+              ]
+            ],
+            "answer": [
+              "S",
+              "S",
+              "M",
+              "S",
+              "M"
+            ],
+            "counts": {
+              "S": 3,
+              "M": 2,
+              "?": 0
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ],
+            "node_count": 6,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20311250,
+            "difficulty": "easy",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ],
+            "generation": {
+              "attempt": 6,
+              "revealed": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-06",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20321257,
+          "note": "medium · 4×4 · S6/M3/?2",
+          "state": {
+            "rows": 4,
+            "cols": 4,
+            "cells": [
+              [
+                1,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                0
+              ],
+              [
+                null,
+                3,
+                null,
+                null
+              ],
+              [
+                2,
+                null,
+                2,
+                null
+              ]
+            ],
+            "answer": [
+              "S",
+              "S",
+              "S",
+              "?",
+              "?",
+              "S",
+              "M",
+              "S",
+              "S",
+              "M",
+              "M"
+            ],
+            "counts": {
+              "S": 6,
+              "M": 3,
+              "?": 2
+            },
+            "coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ]
+            ],
+            "node_count": 22,
+            "clue_count": 5,
+            "component_clue_counts": [
+              5
+            ],
+            "joint_inference": true,
+            "seed": 20321257,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ]
+            ],
+            "generation": {
+              "attempt": 3,
+              "revealed": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "clue_count": 5,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-07",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20331264,
+          "note": "medium · 3×3 · S1/M1/?4",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                2,
+                null,
+                2
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                1
+              ]
+            ],
+            "answer": [
+              "M",
+              "?",
+              "?",
+              "?",
+              "?",
+              "S"
+            ],
+            "counts": {
+              "S": 1,
+              "M": 1,
+              "?": 4
+            },
+            "coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ],
+            "node_count": 12,
+            "clue_count": 3,
+            "component_clue_counts": [
+              3
+            ],
+            "joint_inference": true,
+            "seed": 20331264,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 9,
+              "revealed": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "clue_count": 3,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-08",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20341271,
+          "note": "medium · 4×4 · S2/M1/?8",
+          "state": {
+            "rows": 4,
+            "cols": 4,
+            "cells": [
+              [
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                3,
+                2
+              ],
+              [
+                1,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                2,
+                2,
+                null
+              ]
+            ],
+            "answer": [
+              "?",
+              "?",
+              "?",
+              "?",
+              "S",
+              "S",
+              "?",
+              "M",
+              "?",
+              "?",
+              "?"
+            ],
+            "counts": {
+              "S": 2,
+              "M": 1,
+              "?": 8
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  3
+                ]
+              ]
+            ],
+            "node_count": 58,
+            "clue_count": 5,
+            "component_clue_counts": [
+              5
+            ],
+            "joint_inference": true,
+            "seed": 20341271,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 5,
+              "revealed": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "clue_count": 5,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-09",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20351278,
+          "note": "medium · 3×3 · S1/M3/?1",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                1,
+                2,
+                null
+              ],
+              [
+                null,
+                null,
+                3
+              ],
+              [
+                null,
+                null,
+                2
+              ]
+            ],
+            "answer": [
+              "M",
+              "S",
+              "M",
+              "?",
+              "M"
+            ],
+            "counts": {
+              "S": 1,
+              "M": 3,
+              "?": 1
+            },
+            "coordinates": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ],
+            "node_count": 5,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20351278,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 9,
+              "revealed": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-10",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20361285,
+          "note": "medium · 4×4 · S2/M2/?8",
+          "state": {
+            "rows": 4,
+            "cols": 4,
+            "cells": [
+              [
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ]
+            ],
+            "answer": [
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "M",
+              "S",
+              "S",
+              "M"
+            ],
+            "counts": {
+              "S": 2,
+              "M": 2,
+              "?": 8
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "components": [
+              [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "node_count": 9,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20361285,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 8,
+              "revealed": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-11",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20371292,
+          "note": "medium · 4×4 · S4/M4/?4",
+          "state": {
+            "rows": 4,
+            "cols": 4,
+            "cells": [
+              [
+                1,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                3,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                2
+              ],
+              [
+                null,
+                null,
+                4,
+                null
+              ]
+            ],
+            "answer": [
+              "?",
+              "S",
+              "?",
+              "?",
+              "S",
+              "S",
+              "S",
+              "M",
+              "M",
+              "?",
+              "M",
+              "M"
+            ],
+            "counts": {
+              "S": 4,
+              "M": 4,
+              "?": 4
+            },
+            "coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ]
+            ],
+            "node_count": 22,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20371292,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ]
+            ],
+            "generation": {
+              "attempt": 7,
+              "revealed": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-12",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20381299,
+          "note": "medium · 3×3 · S2/M1/?3",
+          "state": {
+            "rows": 3,
+            "cols": 3,
+            "cells": [
+              [
+                null,
+                1,
+                0
+              ],
+              [
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                1
+              ]
+            ],
+            "answer": [
+              "?",
+              "?",
+              "S",
+              "S",
+              "?",
+              "M"
+            ],
+            "counts": {
+              "S": 2,
+              "M": 1,
+              "?": 3
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ],
+            "node_count": 9,
+            "clue_count": 3,
+            "component_clue_counts": [
+              3
+            ],
+            "joint_inference": true,
+            "seed": 20381299,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 12,
+              "revealed": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ]
+              ],
+              "clue_count": 3,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-13",
+          "game": "minesweeper",
+          "difficulty": "medium",
+          "seed": 20391306,
+          "note": "medium · 4×4 · S3/M4/?4",
+          "state": {
+            "rows": 4,
+            "cols": 4,
+            "cells": [
+              [
+                null,
+                3,
+                null,
+                2
+              ],
+              [
+                null,
+                null,
+                null,
+                3
+              ],
+              [
+                null,
+                null,
+                3,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                2
+              ]
+            ],
+            "answer": [
+              "?",
+              "M",
+              "?",
+              "S",
+              "M",
+              "?",
+              "S",
+              "M",
+              "?",
+              "S",
+              "M"
+            ],
+            "counts": {
+              "S": 3,
+              "M": 4,
+              "?": 4
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            ],
+            "node_count": 15,
+            "clue_count": 5,
+            "component_clue_counts": [
+              5
+            ],
+            "joint_inference": true,
+            "seed": 20391306,
+            "difficulty": "medium",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 3,
+              "revealed": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "clue_count": 5,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-14",
+          "game": "minesweeper",
+          "difficulty": "hard",
+          "seed": 20401313,
+          "note": "hard · 4×5 · S2/M6/?4",
+          "state": {
+            "rows": 4,
+            "cols": 5,
+            "cells": [
+              [
+                null,
+                null,
+                null,
+                null,
+                1
+              ],
+              [
+                null,
+                null,
+                5,
+                3,
+                2
+              ],
+              [
+                null,
+                null,
+                4,
+                null,
+                1
+              ],
+              [
+                null,
+                null,
+                3,
+                null,
+                1
+              ]
+            ],
+            "answer": [
+              "?",
+              "S",
+              "M",
+              "M",
+              "?",
+              "M",
+              "?",
+              "M",
+              "M",
+              "?",
+              "M",
+              "S"
+            ],
+            "counts": {
+              "S": 2,
+              "M": 6,
+              "?": 4
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ]
+            ],
+            "node_count": 9,
+            "clue_count": 8,
+            "component_clue_counts": [
+              8
+            ],
+            "joint_inference": true,
+            "seed": 20401313,
+            "difficulty": "hard",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                1,
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 6,
+              "revealed": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ],
+              "clue_count": 8,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-15",
+          "game": "minesweeper",
+          "difficulty": "hard",
+          "seed": 20411320,
+          "note": "hard · 4×4 · S3/M3/?4",
+          "state": {
+            "rows": 4,
+            "cols": 4,
+            "cells": [
+              [
+                null,
+                3,
+                2,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                2,
+                3,
+                null,
+                null
+              ],
+              [
+                null,
+                1,
+                null,
+                0
+              ]
+            ],
+            "answer": [
+              "M",
+              "?",
+              "?",
+              "?",
+              "M",
+              "?",
+              "S",
+              "S",
+              "M",
+              "S"
+            ],
+            "counts": {
+              "S": 3,
+              "M": 3,
+              "?": 4
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ]
+              ]
+            ],
+            "node_count": 31,
+            "clue_count": 6,
+            "component_clue_counts": [
+              6
+            ],
+            "joint_inference": true,
+            "seed": 20411320,
+            "difficulty": "hard",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 2,
+              "revealed": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "clue_count": 6,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-16",
+          "game": "minesweeper",
+          "difficulty": "hard",
+          "seed": 20421327,
+          "note": "hard · 4×5 · S2/M5/?9",
+          "state": {
+            "rows": 4,
+            "cols": 5,
+            "cells": [
+              [
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                3,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                3,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                3,
+                null,
+                5,
+                null
+              ]
+            ],
+            "answer": [
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "S",
+              "S",
+              "?",
+              "?",
+              "?",
+              "M",
+              "M",
+              "M",
+              "?",
+              "M",
+              "M"
+            ],
+            "counts": {
+              "S": 2,
+              "M": 5,
+              "?": 9
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "node_count": 49,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20421327,
+            "difficulty": "hard",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1
+              ]
+            ],
+            "generation": {
+              "attempt": 1,
+              "revealed": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-17",
+          "game": "minesweeper",
+          "difficulty": "hard",
+          "seed": 20431334,
+          "note": "hard · 4×5 · S5/M2/?9",
+          "state": {
+            "rows": 4,
+            "cols": 5,
+            "cells": [
+              [
+                null,
+                3,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null,
+                1
+              ],
+              [
+                null,
+                1,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                1,
+                null
+              ]
+            ],
+            "answer": [
+              "M",
+              "M",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "S",
+              "S",
+              "?",
+              "?",
+              "S",
+              "S",
+              "S",
+              "?"
+            ],
+            "counts": {
+              "S": 5,
+              "M": 2,
+              "?": 9
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "node_count": 156,
+            "clue_count": 4,
+            "component_clue_counts": [
+              4
+            ],
+            "joint_inference": true,
+            "seed": 20431334,
+            "difficulty": "hard",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                1,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 2,
+              "revealed": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "clue_count": 4,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-18",
+          "game": "minesweeper",
+          "difficulty": "hard",
+          "seed": 20441341,
+          "note": "hard · 4×5 · S5/M1/?8",
+          "state": {
+            "rows": 4,
+            "cols": 5,
+            "cells": [
+              [
+                null,
+                null,
+                null,
+                2,
+                1
+              ],
+              [
+                null,
+                1,
+                null,
+                null,
+                2
+              ],
+              [
+                null,
+                1,
+                null,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                1,
+                null,
+                null
+              ]
+            ],
+            "answer": [
+              "S",
+              "S",
+              "?",
+              "S",
+              "?",
+              "M",
+              "S",
+              "S",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?"
+            ],
+            "counts": {
+              "S": 5,
+              "M": 1,
+              "?": 8
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  3
+                ]
+              ]
+            ],
+            "node_count": 48,
+            "clue_count": 6,
+            "component_clue_counts": [
+              6
+            ],
+            "joint_inference": true,
+            "seed": 20441341,
+            "difficulty": "hard",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 1,
+              "revealed": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "clue_count": 6,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-19",
+          "game": "minesweeper",
+          "difficulty": "hard",
+          "seed": 20451348,
+          "note": "hard · 4×5 · S1/M4/?8",
+          "state": {
+            "rows": 4,
+            "cols": 5,
+            "cells": [
+              [
+                2,
+                null,
+                2,
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                3,
+                3
+              ],
+              [
+                2,
+                null,
+                2,
+                3,
+                null
+              ],
+              [
+                null,
+                null,
+                null,
+                null,
+                null
+              ]
+            ],
+            "answer": [
+              "?",
+              "M",
+              "M",
+              "M",
+              "?",
+              "S",
+              "?",
+              "M",
+              "?",
+              "?",
+              "?",
+              "?",
+              "?"
+            ],
+            "counts": {
+              "S": 1,
+              "M": 4,
+              "?": 8
+            },
+            "coordinates": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ]
+              ]
+            ],
+            "node_count": 54,
+            "clue_count": 7,
+            "component_clue_counts": [
+              7
+            ],
+            "joint_inference": true,
+            "seed": 20451348,
+            "difficulty": "hard",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                1
+              ]
+            ],
+            "generation": {
+              "attempt": 3,
+              "revealed": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "clue_count": 7,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        },
+        {
+          "qid": "minesweeper-standard-20",
+          "game": "minesweeper",
+          "difficulty": "hard",
+          "seed": 20461355,
+          "note": "hard · 4×4 · S3/M4/?4",
+          "state": {
+            "rows": 4,
+            "cols": 4,
+            "cells": [
+              [
+                null,
+                2,
+                1,
+                null
+              ],
+              [
+                null,
+                4,
+                null,
+                2
+              ],
+              [
+                null,
+                null,
+                null,
+                1
+              ],
+              [
+                null,
+                null,
+                null,
+                null
+              ]
+            ],
+            "answer": [
+              "M",
+              "M",
+              "M",
+              "S",
+              "?",
+              "?",
+              "M",
+              "?",
+              "?",
+              "S",
+              "S"
+            ],
+            "counts": {
+              "S": 3,
+              "M": 4,
+              "?": 4
+            },
+            "coordinates": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "components": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ]
+            ],
+            "node_count": 18,
+            "clue_count": 5,
+            "component_clue_counts": [
+              5
+            ],
+            "joint_inference": true,
+            "seed": 20461355,
+            "difficulty": "hard",
+            "generator_version": 1,
+            "hidden_mines": [
+              [
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "generation": {
+              "attempt": 2,
+              "revealed": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "clue_count": 5,
+              "joint_inference": true,
+              "attempts_allowed": 2500
+            }
+          }
+        }
+      ]
+    }
+  }
+}
